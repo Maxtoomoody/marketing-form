@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Brief Form | نموذج بريف تسويقي</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        primary: '#0d326b',    // Dark Blue
+                        secondary: '#009fe3',  // Light Blue
+                        accent: '#e0f2fe',     // Very Light Blue
+                        bgLight: '#f4f7f9'
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(13, 50, 107, 0.05)',
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #f4f7f9; scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Floating Progress Bar */
+        #scroll-progress {
+            position: fixed; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, #0d326b, #009fe3);
+            width: 0%; z-index: 100; transition: width 0.1s ease;
+        }
+
+        /* Animated Background Blobs */
+        .bg-blob {
+            position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.15; z-index: -1; pointer-events: none;
+        }
+        .blob-1 { top: -10%; right: -10%; width: 500px; height: 500px; background-color: #009fe3; animation: float 10s infinite alternate; }
+        .blob-2 { bottom: -10%; left: -10%; width: 600px; height: 600px; background-color: #0d326b; animation: float 12s infinite alternate-reverse; }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(30px) scale(1.05); }
+        }
+
+        /* Form Controls */
+        .input-field {
+            width: 100%; padding: 0.875rem 1.25rem; border-radius: 0.75rem; border: 1px solid #e2e8f0;
+            background-color: #ffffff; color: #1e293b; font-size: 0.95rem; transition: all 0.3s ease;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+        }
+        .input-field:focus {
+            outline: none; border-color: #009fe3; box-shadow: 0 0 0 4px rgba(0, 159, 227, 0.15); transform: translateY(-1px);
+        }
+        
+        /* Interactive Cards for Checkboxes/Radios */
+        .selection-card {
+            display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; border: 2px solid #e2e8f0;
+            border-radius: 1rem; cursor: pointer; transition: all 0.2s ease; background: white;
+            position: relative; overflow: hidden;
+        }
+        .selection-card:hover { border-color: #cbd5e1; background-color: #f8fafc; transform: translateY(-2px); }
+        
+        /* Using Tailwind has-[:checked] alternative for pure CSS */
+        .selection-card:has(input:checked) {
+            border-color: #009fe3; background-color: #f0f9ff; box-shadow: 0 4px 12px rgba(0, 159, 227, 0.1);
+        }
+        .selection-card:has(input:checked) .card-title { color: #0d326b; }
+        .selection-card:has(input:checked) .custom-checkbox {
+            background-color: #009fe3; border-color: #009fe3;
+        }
+        .selection-card:has(input:checked) .custom-checkbox::after {
+            content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: white;
+            font-size: 0.7rem; display: flex; align-items: center; justify-content: center;
+            height: 100%; width: 100%;
+        }
+
+        .custom-checkbox {
+            width: 1.25rem; height: 1.25rem; border: 2px solid #cbd5e1; border-radius: 0.375rem;
+            display: inline-block; flex-shrink: 0; margin-top: 0.25rem; transition: all 0.2s;
+        }
+        .selection-card input[type="radio"] + div .custom-checkbox { border-radius: 50%; }
+
+        /* Sidebar Nav Styles */
+        .nav-item { transition: all 0.3s; border-right: 3px solid transparent; }
+        .nav-item.active { border-right-color: #009fe3; background-color: rgba(0, 159, 227, 0.05); font-weight: 700; color: #0d326b; }
+        
+        /* Section styling */
+        .form-section { scroll-margin-top: 2rem; margin-bottom: 3rem; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+    <div id="scroll-progress"></div>
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row items-center justify-between bg-white rounded-2xl p-6 shadow-card mb-8">
+            <div class="flex items-center gap-6 mb-4 md:mb-0">
+                <img src="Asset 7@4x.png" alt="ScreenShot Logo" class="h-20 object-contain drop-shadow-sm">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold text-primary mb-1">نموذج بريف تسويقي</h1>
+                    <h2 class="text-md text-gray-500 font-medium tracking-wide uppercase">Marketing Brief Form</h2>
+                </div>
+            </div>
+            <p class="text-gray-500 text-sm md:text-base max-w-md text-right md:text-left bg-gray-50 p-4 rounded-xl border border-gray-100">
+                يرجى تعبئة النموذج بدقة لنتمكن من دراسة احتياجاتك وتقديم أنسب استراتيجية وعرض مالي لك.
+            </p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8 relative">
+            
+            <!-- Sidebar Navigation (Desktop) -->
+            <div class="hidden lg:block w-1/4 flex-shrink-0">
+                <div class="sticky top-8 bg-white rounded-2xl shadow-soft p-4 border border-gray-100">
+                    <h3 class="text-lg font-bold text-primary mb-4 px-4"><i class="fa-solid fa-list-ul ml-2 text-secondary"></i> أقسام النموذج</h3>
+                    <nav id="form-nav" class="flex flex-col space-y-1">
+                        <a href="#section-client" class="nav-item active px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-user-tie w-5 text-center"></i> بيانات العميل ونظرة عامة
+                        </a>
+                        <a href="#section-strategy" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-bullseye w-5 text-center"></i> الأهداف والجمهور المستهدف
+                        </a>
+                        <a href="#section-brand" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-gem w-5 text-center"></i> الهوية والمنافسين
+                        </a>
+                        <a href="#section-channels" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-layer-group w-5 text-center"></i> القنوات والمحتوى
+                        </a>
+                        <a href="#section-campaign" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-rocket w-5 text-center"></i> الحملات والإعلانات
+                        </a>
+                        <a href="#section-logistics" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-calendar-check w-5 text-center"></i> الميزانية والجدول الزمني
+                        </a>
+                        <a href="#section-notes" class="nav-item px-4 py-3 text-gray-600 rounded-l-lg hover:bg-gray-50 flex items-center gap-3">
+                            <i class="fa-solid fa-comment-dots w-5 text-center"></i> ملاحظات أخيرة
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="w-full lg:w-3/4">
+                
+                <!-- Success Message -->
+                <div id="successMessage" class="hidden bg-green-50 border border-green-200 rounded-2xl p-10 text-center shadow-card mb-8">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa-solid fa-check text-4xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-green-800 mb-3">تم الإرسال بنجاح!</h3>
+                    <p class="text-green-600 text-lg mb-8">شكراً لك، تم استلام بريف التسويق الخاص بك بنجاح. سيقوم فريقنا بمراجعته والتواصل معك قريباً جداً.</p>
+                    <button onclick="window.location.reload()" class="px-8 py-3 bg-primary text-white font-bold rounded-xl hover:bg-blue-900 transition shadow-lg">تعبئة نموذج جديد</button>
+                </div>
+
+                <form id="marketingBriefForm" onsubmit="submitForm(event)">
+
+                    <!-- Group 1: Client & Business -->
+                    <div id="section-client" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-primary relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-32 h-32 bg-accent rounded-br-full opacity-50 -z-10"></div>
+                            
+                            <!-- 1. Client Information -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">1</span>
+                                بيانات العميل | Client Information
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">اسم الشركة / البراند <span class="text-red-500">*</span> <span class="block text-xs text-gray-400 font-normal mt-1">Company / Brand Name</span></label>
+                                    <input type="text" required class="input-field" placeholder="أدخل اسم الشركة">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">اسم الشخص المسؤول <span class="text-red-500">*</span> <span class="block text-xs text-gray-400 font-normal mt-1">Contact Person</span></label>
+                                    <input type="text" required class="input-field" placeholder="الاسم الكريم">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">رقم الهاتف / واتساب <span class="text-red-500">*</span> <span class="block text-xs text-gray-400 font-normal mt-1">Phone / WhatsApp</span></label>
+                                    <input type="tel" required class="input-field text-left" dir="ltr" placeholder="+966 5X XXX XXXX">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">البريد الإلكتروني <span class="block text-xs text-gray-400 font-normal mt-1">Email</span></label>
+                                    <input type="email" class="input-field text-left" dir="ltr" placeholder="email@example.com">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">الدولة / المدينة <span class="block text-xs text-gray-400 font-normal mt-1">Country / City</span></label>
+                                    <input type="text" class="input-field" placeholder="مثال: السعودية / الرياض">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">الموقع الإلكتروني <span class="block text-xs text-gray-400 font-normal mt-1">Website</span></label>
+                                    <input type="url" class="input-field text-left" dir="ltr" placeholder="https://...">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block mb-2 font-semibold text-gray-700">روابط السوشيال ميديا <span class="block text-xs text-gray-400 font-normal mt-1">Social Media Links</span></label>
+                                    <input type="text" class="input-field" placeholder="ضع روابط الحسابات، تفصل بينها فاصلة">
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 2. Business Overview -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">2</span>
+                                نظرة عامة على النشاط | Business Overview
+                            </h2>
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">ما طبيعة نشاط الشركة؟ <span class="block text-xs text-gray-400 font-normal mt-1">What does your company do?</span></label>
+                                    <textarea class="input-field h-24 resize-none" placeholder="اشرح باختصار..."></textarea>
+                                </div>
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">ما المنتجات أو الخدمات التي تقدمونها؟ <span class="block text-xs text-gray-400 font-normal mt-1">What products or services do you offer?</span></label>
+                                    <textarea class="input-field h-24 resize-none" placeholder="اذكر أهمها..."></textarea>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block mb-2 font-semibold text-gray-700">منذ متى البراند موجود في السوق؟ <span class="block text-xs text-gray-400 font-normal mt-1">How long in the market?</span></label>
+                                        <input type="text" class="input-field" placeholder="مثال: سنتين، جديد...">
+                                    </div>
+                                    <div>
+                                        <label class="block mb-2 font-semibold text-gray-700">ما الأسواق أو المدن التي تعملون بها؟ <span class="block text-xs text-gray-400 font-normal mt-1">Markets operated in?</span></label>
+                                        <input type="text" class="input-field" placeholder="مثال: الرياض وجدة...">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block mb-4 font-semibold text-gray-700">ما المرحلة الحالية للبراند؟ <span class="block text-xs text-gray-400 font-normal mt-1">Current business stage?</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                        <!-- Custom Radio Cards -->
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">إطلاق جديد</span><span class="text-xs text-gray-400">New launch</span></div>
+                                            </div>
+                                        </label>
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">براند في مرحلة نمو</span><span class="text-xs text-gray-400">Growing brand</span></div>
+                                            </div>
+                                        </label>
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">براند قائم</span><span class="text-xs text-gray-400">Established brand</span></div>
+                                            </div>
+                                        </label>
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">إعادة تموضع أو تطوير</span><span class="text-xs text-gray-400">Rebranding</span></div>
+                                            </div>
+                                        </label>
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">فرع جديد</span><span class="text-xs text-gray-400">New branch</span></div>
+                                            </div>
+                                        </label>
+                                        <label class="selection-card">
+                                            <input type="radio" name="stage" class="hidden">
+                                            <div class="flex gap-3 w-full">
+                                                <span class="custom-checkbox"></span>
+                                                <div class="flex flex-col"><span class="font-bold card-title">إطلاق منتج/خدمة</span><span class="text-xs text-gray-400">New product launch</span></div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 2: Strategy & Audience -->
+                    <div id="section-strategy" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-secondary relative overflow-hidden">
+                            
+                            <!-- 3. Marketing Objectives -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">3</span>
+                                الأهداف التسويقية | Marketing Objectives
+                            </h2>
+                            
+                            <div class="space-y-8 mb-10">
+                                <div>
+                                    <label class="block mb-4 font-semibold text-gray-700">ما الهدف الأساسي من المشروع التسويقي؟ <span class="block text-xs text-gray-400 font-normal mt-1">Main goal of this project? (Select multiple)</span></label>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">زيادة الوعي بالبراند</span><span class="text-xs text-gray-400">Brand awareness</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">جذب عملاء محتملين</span><span class="text-xs text-gray-400">Lead generation</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">زيادة المبيعات</span><span class="text-xs text-gray-400">Increase sales</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تحسين الظهور على السوشيال</span><span class="text-xs text-gray-400">Social media presence</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">إطلاق منتج أو خدمة</span><span class="text-xs text-gray-400">Launch product/service</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">زيادة زيارات الموقع</span><span class="text-xs text-gray-400">Website traffic</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">بناء الثقة</span><span class="text-xs text-gray-400">Improve trust</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">بناء مجتمع حول البراند</span><span class="text-xs text-gray-400">Build community</span></div></div></label>
+                                        <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">إعادة تموضع البراند</span><span class="text-xs text-gray-400">Reposition brand</span></div></div></label>
+                                    </div>
+                                    <input type="text" class="input-field mt-3" placeholder="أهداف أخرى...">
+                                </div>
+
+                                <div>
+                                    <label class="block mb-2 font-semibold text-gray-700">ما أهم 3 أهداف تريد تحقيقها؟ <span class="block text-xs text-gray-400 font-normal mt-1">Top 3 goals?</span></label>
+                                    <textarea class="input-field h-24" placeholder="1. &#10;2. &#10;3. "></textarea>
+                                </div>
+
+                                <div>
+                                    <label class="block mb-4 font-semibold text-gray-700">كيف سنقيس نجاح الحملة؟ <span class="block text-xs text-gray-400 font-normal mt-1">How will success be measured?</span></label>
+                                    <div class="flex flex-wrap gap-3">
+                                        <!-- Pill style checkboxes for compact look -->
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">المبيعات (Sales)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">العملاء المحتملين (Leads)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">الرسائل (Messages)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">المكالمات (Calls)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">زيارات الموقع (Web visits)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">تحميل التطبيق (App installs)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">التفاعل (Engagement)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">زيادة المتابعين (Followers)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">الوصول (Reach)</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" class="peer hidden">
+                                            <div class="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-600 peer-checked:bg-secondary peer-checked:text-white peer-checked:border-secondary transition-all hover:bg-gray-50">الحجوزات (Bookings)</div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 4. Target Audience -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">4</span>
+                                الجمهور المستهدف | Target Audience
+                            </h2>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                                <div><label class="block mb-1 text-sm font-semibold text-gray-700">الفئة العمرية <span class="text-xs text-gray-400 font-normal">Age</span></label><input type="text" class="input-field" placeholder="18-35"></div>
+                                <div>
+                                    <label class="block mb-1 text-sm font-semibold text-gray-700">النوع <span class="text-xs text-gray-400 font-normal">Gender</span></label>
+                                    <select class="input-field"><option>الكل (Both)</option><option>ذكور (Male)</option><option>إناث (Female)</option></select>
+                                </div>
+                                <div><label class="block mb-1 text-sm font-semibold text-gray-700">الموقع <span class="text-xs text-gray-400 font-normal">Location</span></label><input type="text" class="input-field" placeholder="المدينة/الدولة"></div>
+                                <div><label class="block mb-1 text-sm font-semibold text-gray-700">القدرة الشرائية <span class="text-xs text-gray-400 font-normal">Income</span></label><input type="text" class="input-field" placeholder="متوسط، مرتفع.."></div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block mb-3 font-semibold text-gray-700">نوع الجمهور <span class="block text-xs text-gray-400 font-normal mt-1">Audience type</span></label>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">أفراد (Individuals)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">عائلات (Families)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">أصحاب أعمال (B2B)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">شركات (Companies)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">جهات حكومية (Gov)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">جمهور طبي (Medical)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">طلاب (Students)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">متخصصون (Pros)</div></label>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما المشكلة التي يحلها البراند للجمهور؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">لماذا يختارونكم بدلًا من المنافسين؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما أهم مخاوفهم أو اعتراضاتهم قبل الشراء؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي يدفعهم للشراء أو التواصل؟</label><textarea class="input-field h-20"></textarea></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 3: Brand & Competitors -->
+                    <div id="section-brand" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-primary relative overflow-hidden">
+                            
+                            <!-- 5. Brand Positioning -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">5</span>
+                                تموضع البراند | Brand Positioning
+                            </h2>
+                            <div class="mb-8">
+                                <label class="block mb-4 font-semibold text-gray-700">كيف تريد أن يرى الجمهور البراند؟ <span class="block text-xs text-gray-400 font-normal mt-1">Brand perception?</span></label>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">راقٍ (Premium)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">اقتصادي (Affordable)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">ودود (Friendly)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">خبير (Expert)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">مبتكر (Innovative)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">موثوق (Trustworthy)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">فاخر (Luxury)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">سريع (Fast)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">عملي (Practical)</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">إنساني (Human)</div></label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي يميز البراند عن غيره؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما أقوى نقطة بيع لديكم؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الوعد الأساسي الذي تقدمه للعميل؟</label><input type="text" class="input-field"></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">هل يوجد سطر تعريفي أو شعار لفظي؟ (Tagline)</label><input type="text" class="input-field"></div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 6. Competitors -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">6</span>
+                                المنافسون | Competitors
+                            </h2>
+                            <div class="mb-5">
+                                <label class="block mb-2 text-sm font-semibold text-gray-700">من أهم المنافسين لكم؟ (أسماء أو روابط)</label>
+                                <textarea class="input-field h-16"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي يعجبك في تسويقهم؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي لا يعجبك في تسويقهم؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي يجب أن نفعله بشكل مختلف عنهم؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">هل توجد براندات خارج مجالك تعجبك طريقة تسويقها؟</label><textarea class="input-field h-20"></textarea></div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 7. Current Marketing Status -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">7</span>
+                                الوضع التسويقي الحالي | Current Status
+                            </h2>
+                            <div class="mb-6">
+                                <label class="block mb-3 font-semibold text-gray-700">ما المنصات التي تستخدمونها حاليًا؟</label>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Instagram</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Facebook</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">TikTok</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Snapchat</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">YouTube</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">LinkedIn</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">X / Twitter</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Google / Website</div></label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي يحقق نتائج جيدة حاليًا؟</label><textarea class="input-field h-20"></textarea></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما الذي لا يحقق نتائج جيدة؟</label><textarea class="input-field h-20"></textarea></div>
+                            </div>
+                            <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 grid grid-cols-1 md:grid-cols-3 gap-5">
+                                <div>
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">هل لديكم إعلانات مدفوعة حاليًا؟</label>
+                                    <select class="input-field"><option>نعم</option><option>لا</option><option>سابقًا</option></select>
+                                </div>
+                                <div>
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">إذا نعم، ما المنصات المستخدمة؟</label>
+                                    <input type="text" class="input-field">
+                                </div>
+                                <div>
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">هل توجد نتائج حملات سابقة؟</label>
+                                    <select class="input-field"><option>نعم</option><option>لا</option></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 4: Channels & Content Strategy -->
+                    <div id="section-channels" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-secondary relative overflow-hidden">
+                            
+                            <!-- 8. Marketing Channels -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">8</span>
+                                القنوات التسويقية | Marketing Channels
+                            </h2>
+                            <div class="mb-6">
+                                <label class="block mb-4 font-semibold text-gray-700">ما القنوات التي تريد التركيز عليها؟ <span class="block text-xs text-gray-400 font-normal mt-1">Focus channels?</span></label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">إدارة السوشيال ميديا</span><span class="text-xs text-gray-400">Social media</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">إعلانات مدفوعة</span><span class="text-xs text-gray-400">Paid ads</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">إعلانات بحث جوجل</span><span class="text-xs text-gray-400">Search ads</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تحسين محركات البحث</span><span class="text-xs text-gray-400">SEO</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تسويق عبر المؤثرين</span><span class="text-xs text-gray-400">Influencer marketing</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تسويق بالبريد</span><span class="text-xs text-gray-400">Email marketing</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تسويق واتساب</span><span class="text-xs text-gray-400">WhatsApp mktg</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">تسويق بالمحتوى</span><span class="text-xs text-gray-400">Content mktg</span></div></div></label>
+                                    <label class="selection-card"><input type="checkbox" class="hidden"><div class="flex gap-3"><span class="custom-checkbox"></span><div class="flex flex-col"><span class="font-bold card-title">علاقات عامة</span><span class="text-xs text-gray-400">PR / Activations</span></div></div></label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ما أهم المنصات بالنسبة لجمهورك؟</label><input type="text" class="input-field"></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">هل توجد منصات لا ترغب في استخدامها؟</label><input type="text" class="input-field"></div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 9. Content Strategy -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">9</span>
+                                استراتيجية المحتوى | Content Strategy
+                            </h2>
+                            <div class="mb-6">
+                                <label class="block mb-4 font-semibold text-gray-700">ما نوع المحتوى المطلوب؟ <span class="block text-xs text-gray-400 font-normal mt-1">Content types?</span></label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">محتوى تعليمي</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">محتوى بيعي</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">محتوى تعريفي</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">فيديوهات قصيرة</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">آراء العملاء</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">كواليس العمل</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">قصص نجاح</div></label>
+                                    <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-2 rounded-lg border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all text-center">محتوى الخبير</div></label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-5 mb-5">
+                                <div class="md:col-span-2"><label class="block mb-2 text-sm font-semibold text-gray-700">عدد المنشورات المطلوبة شهريًا؟</label><input type="number" class="input-field" min="0"></div>
+                                <div class="md:col-span-2"><label class="block mb-2 text-sm font-semibold text-gray-700">عدد الفيديوهات/الريلز شهريًا؟</label><input type="number" class="input-field" min="0"></div>
+                                
+                                <div class="md:col-span-2">
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">هل المحتوى عربي، إنجليزي، أم الاثنين؟</label>
+                                    <select class="input-field"><option>عربي (Arabic)</option><option>إنجليزي (English)</option><option>كلاهما (Both)</option></select>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">نبرة العربي المفضلة؟</label>
+                                    <select class="input-field"><option>عربية بيضاء</option><option>سعودي</option><option>مصري</option><option>خليجي</option><option>فصحى</option><option>مختلط</option></select>
+                                </div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                <label class="font-semibold text-gray-700">هل لديكم صور أو فيديوهات أو ملفات جاهزة؟</label>
+                                <div class="flex gap-3">
+                                    <label class="cursor-pointer"><input type="radio" name="assetsReady" class="peer hidden"><div class="px-5 py-2 rounded-lg bg-white border shadow-sm peer-checked:bg-primary peer-checked:text-white transition-all">نعم</div></label>
+                                    <label class="cursor-pointer"><input type="radio" name="assetsReady" class="peer hidden"><div class="px-5 py-2 rounded-lg bg-white border shadow-sm peer-checked:bg-primary peer-checked:text-white transition-all">لا</div></label>
+                                    <label class="cursor-pointer"><input type="radio" name="assetsReady" class="peer hidden"><div class="px-5 py-2 rounded-lg bg-white border shadow-sm peer-checked:bg-primary peer-checked:text-white transition-all">جزئيًا</div></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 5: Campaign & Sales -->
+                    <div id="section-campaign" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-primary relative overflow-hidden">
+                            
+                            <!-- 10. Campaign Details -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">10</span>
+                                تفاصيل الحملة | Campaign Details
+                            </h2>
+                            <div class="mb-5">
+                                <label class="block mb-3 font-semibold text-gray-700">هل المشروع إدارة شهرية أم حملة محددة؟</label>
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                    <label class="cursor-pointer"><input type="radio" name="campType" class="peer hidden"><div class="px-3 py-3 text-center rounded-lg border bg-gray-50 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">إدارة شهرية</div></label>
+                                    <label class="cursor-pointer"><input type="radio" name="campType" class="peer hidden"><div class="px-3 py-3 text-center rounded-lg border bg-gray-50 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">حملة مرة واحدة</div></label>
+                                    <label class="cursor-pointer"><input type="radio" name="campType" class="peer hidden"><div class="px-3 py-3 text-center rounded-lg border bg-gray-50 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">حملة إطلاق</div></label>
+                                    <label class="cursor-pointer"><input type="radio" name="campType" class="peer hidden"><div class="px-3 py-3 text-center rounded-lg border bg-gray-50 text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">حملة موسمية</div></label>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+                                <div class="md:col-span-3"><label class="block mb-2 text-sm font-semibold text-gray-700">اسم أو فكرة الحملة</label><input type="text" class="input-field"></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">مدة الحملة</label><input type="text" class="input-field"></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">تاريخ البداية</label><input type="date" class="input-field text-left"></div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">تاريخ النهاية</label><input type="date" class="input-field text-left"></div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">هل يوجد عرض أو خصم أو باقة؟</label><input type="text" class="input-field"></div>
+                                <div>
+                                    <label class="block mb-2 text-sm font-semibold text-gray-700">ما الإجراء المطلوب من الجمهور؟ (CTA)</label>
+                                    <select class="input-field"><option>إرسال رسالة</option><option>الاتصال</option><option>الحجز</option><option>زيارة الموقع</option><option>الشراء</option><option>تحميل التطبيق</option></select>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 11. Paid Ads -->
+                            <div class="flex items-center justify-between mb-6">
+                                <h2 class="text-xl md:text-2xl font-bold text-primary flex items-center gap-3">
+                                    <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">11</span>
+                                    بريف الإعلانات المدفوعة | Paid Ads
+                                </h2>
+                                <div class="flex items-center gap-3 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100">
+                                    <span class="font-bold text-sm text-primary">تحتاج إعلانات؟</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gray-50/50 p-6 rounded-xl border border-gray-100 mb-8">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+                                    <div><label class="block mb-2 text-sm font-semibold text-gray-700">ميزانية الإعلانات الشهرية المتوقعة</label><input type="text" class="input-field" placeholder="المبلغ والعملة"></div>
+                                    <div>
+                                        <label class="block mb-2 text-sm font-semibold text-gray-700">الهدف الأساسي للإعلانات</label>
+                                        <select class="input-field"><option>الوعي (Awareness)</option><option>الزيارات (Traffic)</option><option>العملاء المحتملين (Leads)</option><option>المبيعات (Sales)</option><option>الرسائل (Messages)</option></select>
+                                    </div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="block mb-3 font-semibold text-gray-700">المنصات المفضلة للإعلانات</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border bg-white text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Meta Ads</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border bg-white text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">TikTok Ads</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border bg-white text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Snapchat Ads</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-4 py-2 rounded-lg border bg-white text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">Google Search Ads</div></label>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="block mb-2 text-sm font-semibold text-gray-700">هل يوجد Landing Page أو موقع؟</label>
+                                        <select class="input-field"><option>نعم</option><option>لا</option><option>قيد الإنشاء</option></select>
+                                    </div>
+                                    <div>
+                                        <label class="block mb-2 text-sm font-semibold text-gray-700">هل يوجد تتبع للأداء (Tracking)؟</label>
+                                        <select class="input-field"><option>نعم (Pixel / GA4)</option><option>لا</option><option>غير متأكد</option></select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 12. Sales & Customer Journey -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm">12</span>
+                                رحلة العميل والمبيعات | Sales Journey
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block mb-3 font-semibold text-gray-700">كيف يشتري العميل منكم عادة؟</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-secondary peer-checked:text-white transition-all">الموقع (Website)</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-secondary peer-checked:text-white transition-all">واتساب (WhatsApp)</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-secondary peer-checked:text-white transition-all">مكالمة (Call)</div></label>
+                                        <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-secondary peer-checked:text-white transition-all">زيارة الفرع (Branch)</div></label>
+                                    </div>
+                                </div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">ماذا يحدث بعد أن يتواصل العميل المحتمل؟</label><textarea class="input-field h-16"></textarea></div>
+                                <div>
+                                    <div class="flex gap-4">
+                                        <div class="w-1/2"><label class="block mb-2 text-sm font-semibold text-gray-700">هل يوجد فريق مبيعات؟</label><select class="input-field"><option>نعم</option><option>لا</option></select></div>
+                                        <div class="w-1/2"><label class="block mb-2 text-sm font-semibold text-gray-700">هل تستخدمون CRM؟</label><select class="input-field"><option>نعم</option><option>لا</option></select></div>
+                                    </div>
+                                </div>
+                                <div><label class="block mb-2 text-sm font-semibold text-gray-700">متوسط سرعة الرد على العملاء؟</label><input type="text" class="input-field" placeholder="مثال: خلال ساعة، نفس اليوم..."></div>
+                                <div class="md:col-span-2"><label class="block mb-2 text-sm font-semibold text-gray-700">ما الأسئلة المتكررة من العملاء (FAQ)؟</label><textarea class="input-field h-16"></textarea></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 6: Logistics -->
+                    <div id="section-logistics" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-secondary relative overflow-hidden">
+                            
+                            <!-- 13. Brand Assets & 14. Budget -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                                <div>
+                                    <h2 class="text-lg font-bold text-primary mb-4 flex items-center gap-2"><span class="bg-secondary text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">13</span> ملفات الهوية | Assets</h2>
+                                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 h-full">
+                                        <label class="block mb-3 font-semibold text-gray-700">هل توجد إرشادات هوية بصرية (Guidelines)؟</label>
+                                        <div class="flex gap-4 mb-4">
+                                            <label class="cursor-pointer"><input type="radio" name="guide" class="peer hidden"><div class="px-5 py-2 rounded-lg bg-white border shadow-sm peer-checked:bg-primary peer-checked:text-white transition-all">نعم</div></label>
+                                            <label class="cursor-pointer"><input type="radio" name="guide" class="peer hidden"><div class="px-5 py-2 rounded-lg bg-white border shadow-sm peer-checked:bg-primary peer-checked:text-white transition-all">لا</div></label>
+                                        </div>
+                                        <label class="block mb-2 font-semibold text-gray-700">برجاء تحديد المتوفر لديكم لرفعه لاحقاً:</label>
+                                        <div class="grid grid-cols-2 gap-2 text-sm">
+                                            <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-secondary focus:ring-secondary"> ملفات الشعار</label>
+                                            <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-secondary focus:ring-secondary"> ألوان وخطوط</label>
+                                            <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-secondary focus:ring-secondary"> صور منتجات</label>
+                                            <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-secondary focus:ring-secondary"> بروفايل الشركة</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h2 class="text-lg font-bold text-primary mb-4 flex items-center gap-2"><span class="bg-secondary text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">14</span> الميزانية | Budget</h2>
+                                    <div class="space-y-4">
+                                        <div><label class="block mb-1 text-sm font-semibold text-gray-700">الميزانية الشهرية الكلية للتسويق</label><input type="text" class="input-field" placeholder="المبلغ المتوقع..."></div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div><label class="block mb-1 text-sm font-semibold text-gray-700">ميزانية المحتوى</label><input type="text" class="input-field"></div>
+                                            <div><label class="block mb-1 text-sm font-semibold text-gray-700">ميزانية الإعلانات</label><input type="text" class="input-field"></div>
+                                        </div>
+                                        <div>
+                                            <label class="block mb-2 text-sm font-semibold text-gray-700">هل تفضل عرض أكثر من باقة تسعير؟</label>
+                                            <div class="flex gap-2">
+                                                <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">أساسية</div></label>
+                                                <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">متوسطة</div></label>
+                                                <label class="cursor-pointer"><input type="checkbox" class="peer hidden"><div class="px-3 py-1.5 rounded border text-sm font-medium peer-checked:bg-blue-50 peer-checked:border-primary peer-checked:text-primary transition-all">متقدمة</div></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="border-gray-100 my-8">
+
+                            <!-- 15. Timeline & 16. Approval -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div>
+                                    <h2 class="text-lg font-bold text-primary mb-4 flex items-center gap-2"><span class="bg-secondary text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">15</span> الجدول الزمني | Timeline</h2>
+                                    <div class="space-y-4">
+                                        <div><label class="block mb-1 text-sm font-semibold text-gray-700">متى تريد البدء؟</label><input type="date" class="input-field text-left"></div>
+                                        <div>
+                                            <label class="block mb-1 text-sm font-semibold text-gray-700">هل يوجد موعد عاجل؟</label>
+                                            <select class="input-field"><option>لا، الجدول مرن</option><option>نعم، نحتاج سرعة</option><option>مرتبط بفعالية/موسم</option></select>
+                                        </div>
+                                        <div><label class="block mb-1 text-sm font-semibold text-gray-700">تواريخ مهمة (إطلاق، فعالية...)</label><input type="text" class="input-field" placeholder="اذكرها إن وجدت"></div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h2 class="text-lg font-bold text-primary mb-4 flex items-center gap-2"><span class="bg-secondary text-white w-6 h-6 rounded-md flex items-center justify-center text-xs">16</span> الاعتماد | Approval</h2>
+                                    <div class="space-y-4">
+                                        <div class="flex gap-4">
+                                            <div class="w-1/2"><label class="block mb-1 text-sm font-semibold text-gray-700">من يعتمد المحتوى؟</label><input type="text" class="input-field" placeholder="المنصب/الاسم"></div>
+                                            <div class="w-1/2"><label class="block mb-1 text-sm font-semibold text-gray-700">كم عدد الأشخاص؟</label><input type="number" class="input-field" min="1"></div>
+                                        </div>
+                                        <div>
+                                            <label class="block mb-1 text-sm font-semibold text-gray-700">طريقة التواصل المفضلة</label>
+                                            <select class="input-field"><option>WhatsApp</option><option>Email</option><option>Meeting</option><option>Project Tool</option></select>
+                                        </div>
+                                        <div>
+                                            <label class="block mb-1 text-sm font-semibold text-gray-700">عدد جولات التعديل المتوقعة</label>
+                                            <select class="input-field"><option>1-2 جولات (المعتاد)</option><option>3 جولات</option><option>غير محدود (باقة مخصصة)</option></select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Group 7: Final Details -->
+                    <div id="section-notes" class="form-section">
+                        <div class="bg-white rounded-2xl shadow-soft p-6 md:p-8 border-t-4 border-primary relative overflow-hidden">
+                            
+                            <!-- 17 & 18 Restrictions & Notes -->
+                            <h2 class="text-xl md:text-2xl font-bold text-primary mb-6 flex items-center gap-3">
+                                <span class="bg-secondary text-white w-8 h-8 rounded-lg flex items-center justify-center text-sm"><i class="fa-solid fa-flag"></i></span>
+                                القيود والملاحظات | Restrictions & Notes
+                            </h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+                                <div class="space-y-4">
+                                    <h3 class="font-bold text-gray-800 border-b pb-2">القيود والضوابط (17)</h3>
+                                    <div><label class="block mb-1 text-sm font-semibold text-gray-700">هل توجد قيود قانونية أو للمجال؟</label><textarea class="input-field h-12" placeholder="مثل المجال الطبي، المالي..."></textarea></div>
+                                    <div><label class="block mb-1 text-sm font-semibold text-gray-700">ادعاءات يجب تجنبها؟</label><textarea class="input-field h-12"></textarea></div>
+                                    <div>
+                                        <label class="block mb-1 text-sm font-semibold text-gray-700">هل يتطلب النشر موافقات مسبقة؟</label>
+                                        <select class="input-field"><option>لا يوجد</option><option>نعم (وزارة الصحة، هيئة الإعلام...)</option></select>
+                                    </div>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="font-bold text-gray-800 border-b pb-2">ملاحظات ومرفقات (18)</h3>
+                                    <div><label class="block mb-1 text-sm font-semibold text-gray-700">ما الذي يجب أن نعرفه قبل إعداد العرض؟</label><textarea class="input-field h-24" placeholder="اكتب ملاحظاتك، روابط إضافية..."></textarea></div>
+                                    <div>
+                                        <label class="block mb-1 text-sm font-semibold text-gray-700">أرفق أي مراجع أو ملفات مفيدة</label>
+                                        <div class="border-2 border-dashed border-gray-300 rounded-xl p-4 text-center hover:bg-gray-50 transition cursor-pointer relative">
+                                            <input type="file" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="fileUpload">
+                                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-secondary mb-2"></i>
+                                            <p class="text-sm font-semibold text-primary" id="fileName">اضغط هنا لإرفاق الملفات</p>
+                                            <p class="text-xs text-gray-400 mt-1">PDF, DOCX, JPG, PNG (Max 10MB)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-12 mb-12 sticky bottom-4 z-50">
+                        <div class="inline-block bg-white/80 backdrop-blur-md p-2 rounded-2xl shadow-card border border-white/40">
+                            <button type="submit" class="bg-primary hover:bg-[#09224f] text-white font-bold py-4 px-12 md:px-24 rounded-xl text-lg shadow-[0_10px_20px_rgba(13,50,107,0.3)] transition-all transform hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(13,50,107,0.4)] flex items-center justify-center gap-3 mx-auto w-full md:w-auto">
+                                <span>إرسال البريف التسويقي</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update file name display
+        document.getElementById('fileUpload').addEventListener('change', function(e) {
+            const fileNameDisplay = document.getElementById('fileName');
+            if (this.files && this.files.length > 1) {
+                fileNameDisplay.textContent = `تم اختيار ${this.files.length} ملفات`;
+                fileNameDisplay.classList.add('text-green-600');
+            } else if (this.files && this.files.length === 1) {
+                fileNameDisplay.textContent = this.files[0].name;
+                fileNameDisplay.classList.add('text-green-600');
+            } else {
+                fileNameDisplay.textContent = 'اضغط هنا لإرفاق الملفات';
+                fileNameDisplay.classList.remove('text-green-600');
+            }
+        });
+
+        // Form submission animation
+        function submitForm(event) {
+            event.preventDefault();
+            const form = document.getElementById('marketingBriefForm');
+            const successMsg = document.getElementById('successMessage');
+            const nav = document.getElementById('form-nav').parentElement;
+            
+            // Fade out form
+            form.style.opacity = '0';
+            form.style.transition = 'opacity 0.5s ease';
+            
+            setTimeout(() => {
+                form.style.display = 'none';
+                if(window.innerWidth < 1024) nav.style.display = 'none'; // hide nav on mobile
+                
+                successMsg.classList.remove('hidden');
+                successMsg.classList.add('animate-pulse'); // quick tailwind animation
+                setTimeout(() => successMsg.classList.remove('animate-pulse'), 1000);
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        }
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        });
+
+        // ScrollSpy implementation for Sidebar Navigation
+        document.addEventListener("DOMContentLoaded", function() {
+            const sections = document.querySelectorAll(".form-section");
+            const navItems = document.querySelectorAll(".nav-item");
+
+            // Intersection Observer options
+            const observerOptions = {
+                root: null,
+                rootMargin: "-20% 0px -60% 0px", // triggers when section is in top middle of screen
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute("id");
+                        // Remove active class from all
+                        navItems.forEach(item => {
+                            item.classList.remove("active");
+                        });
+                        // Add active class to current
+                        const activeNav = document.querySelector(`.nav-item[href="#${id}"]`);
+                        if(activeNav) activeNav.classList.add("active");
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
